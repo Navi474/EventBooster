@@ -1,0 +1,15 @@
+@mixin tab($breakPoint) {
+    @media screen and (min-width: $breakPoint) {
+        @content;
+    }
+}
+
+@mixin desc($breakPoint) {
+    @media screen and (min-width: $breakPoint) {
+        @content;
+    }
+  }
+
+@mixin deep_pink() {
+    color: #DC56C5;
+}

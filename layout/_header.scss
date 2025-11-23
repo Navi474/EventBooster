@@ -1,0 +1,230 @@
+* {
+  margin: 0;
+  padding: 0%;
+}
+
+body {
+  color: #000;
+}
+
+header {
+  position: relative;
+  background-image: url(../images/pic.png);
+  height: 365px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.h1-and-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 25px;
+  text-align: center;
+}
+
+.title-text {
+  display: flex;
+  width: 212px;
+  font-family: "Montserrat", sans-serif;
+  color: #DC56C5;
+  font-size: 18px;
+  margin-top: 80px;
+  @include tab (720px) {
+    margin-top: 40px;
+    font-weight: 900;
+    font-size: 30px;
+    width: 355px;
+  }
+  @include desc (1200px) {
+    font-size: 50px;
+    width: 590px;
+  }
+}
+
+.header-logo {
+  position: absolute;
+  width: 90px;
+  height: 107px;
+  @include tab (720px) {
+    width: 180px;
+    height: 151px;
+  }
+  @include desc (1200px) {
+    width: 238px;
+    height: 201px;
+  }
+}
+
+// .div_label_header {
+//   display: flex;
+//   justify-content: center;
+//   align-items: center;
+//   input {
+//     background-color: rgba(255, 255, 255, 0);
+//     border: 0;
+//   }
+//   button {
+//     background-color: rgba(255, 255, 255, 0);
+//     border: 0;
+//   }
+//   width: 270px;
+//   height: 40px;
+//   top: 147px;
+//   left: 25px;
+//   opacity: 1;
+//   border-radius: 20px;
+//   background: rgba(255, 255, 255, 0.2);
+//   backdrop-filter: blur(20px)
+// }
+
+//////////////////////////////////
+
+// .div_label_header {
+//   border: 0;
+//   outline: none;
+//   background: rgba(255, 255, 255, 0.2);
+//   backdrop-filter: blur(20px);
+//   width: 270px;
+//   height: 40px;
+//   border-radius: 20px;
+
+// }
+
+// .select_country {
+//   button {
+//     width: 270;
+//     height: 40;
+//     top: 212px;
+//     left: 25px;
+//     opacity: 1;
+//   }
+// }
+
+.search-form {
+  max-width: 800px;
+  margin: 0 auto;
+
+  .div_label_header {
+    position: relative;
+    margin-bottom: 20px;
+
+    .label_header {
+      display: block;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 50px 0 24px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      color: #ffffff;
+      outline: none;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+      @include tab (720px) {
+        width: 270px;
+      }
+
+      &::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      &:focus {
+        background: rgba(255, 255, 255, 0.2);
+      }
+    }
+
+    .search_button_header {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+
+      &:hover {
+        opacity: 1;
+      }
+
+      img {
+        filter: brightness(0) invert(1);
+        width: 12px;
+        height: 12px;
+      }
+    }
+  }
+
+  .select_country {
+    width: 100%;
+    @include tab (720px) {
+      width: 270px;
+    }
+
+    .country_select {
+      width: 100%;
+      height: 40px;
+      padding: 0 50px 0 24px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border: none;
+      border-radius: 20px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.2);
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='white' stroke-opacity='0.6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 24px center;
+      transition: all 0.3s ease;
+      box-sizing: border-box;
+      option {
+        padding: 4px 6px;
+        font-size: 12px;
+        background: #1a1a1a;
+        color: white;
+      }
+      @include tab(720px) {
+        width: 270px;
+      }
+
+      &:hover,
+      &:focus {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      option {
+        background: #333;
+        color: #fff;
+        padding: 10px;
+      }
+    }
+  }
+  @include tab (720px) {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    justify-content: center;
+  }
+}
+
+
+
+

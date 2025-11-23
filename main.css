@@ -1,0 +1,656 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+h1, h2, h3, h4, h5, h6, p, button {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+address {
+  font-style: normal;
+}
+
+main {
+  background-color: #000;
+  background-image: url("../images/bg-noise.png");
+}
+
+.events {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block: 30px;
+}
+
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  justify-items: center;
+}
+@media screen and (min-width: 768px) {
+  .events-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 27px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .events-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 70px;
+  }
+}
+
+.event-card {
+  position: relative;
+  cursor: pointer;
+  width: 138px;
+  height: 242px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: transparent;
+  overflow: visible;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+@media screen and (min-width: 720px) {
+  .event-card {
+    width: 180px;
+    height: 315px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .event-card {
+    width: 196px;
+    height: 312px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .event-card {
+    width: 196px;
+    height: 312px;
+  }
+}
+.event-card:hover {
+  transform: translateY(-6px);
+}
+.event-card::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  box-sizing: border-box;
+  border: 1px solid rgba(220, 86, 197, 0.3);
+  width: 108px;
+  height: 101px;
+  top: -10px;
+  right: -10px;
+  border-top-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+  filter: drop-shadow(0 0 15px rgba(220, 86, 197, 0.4));
+  transition: filter 0.35s ease;
+}
+@media screen and (min-width: 768px) {
+  .event-card::before {
+    width: 153px;
+    height: 143px;
+    top: -12px;
+    right: -12px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .event-card::before {
+    width: 153px;
+    height: 143px;
+    top: -14px;
+    right: -14px;
+  }
+}
+.event-card:hover::before {
+  filter: drop-shadow(0 0 25px rgba(220, 86, 197, 0.7));
+}
+
+.event-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 161px;
+  border-top-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+  overflow: hidden;
+}
+@media screen and (min-width: 768px) {
+  .event-image-wrap {
+    height: 227px;
+  }
+}
+.event-image-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 35px rgba(220, 86, 197, 0.65) inset;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 2;
+}
+
+.event-card:hover .event-image-wrap::after {
+  opacity: 1;
+}
+
+.event-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-top-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+  transition: transform 0.35s ease;
+  z-index: 1;
+}
+
+.event-card:hover .event-image {
+  transform: scale(1.03);
+}
+
+.event-info {
+  margin: 10px auto 0;
+  text-align: center;
+  width: 100%;
+  max-width: 184px;
+}
+.event-info .event-title {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 100%;
+  margin-bottom: 6px;
+  color: #DC56C5;
+  overflow-wrap: anywhere;
+}
+@media screen and (min-width: 768px) {
+  .event-info .event-title {
+    font-size: 16px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .event-info .event-title {
+    font-size: 16px;
+  }
+}
+.event-info .event-date {
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  margin-bottom: 5px;
+  color: #fff;
+}
+.event-info .event-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+}
+.event-info .event-location img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.event-info .event-location span {
+  white-space: normal;
+}
+
+.pagination {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 80px 0;
+}
+@media (max-width: 768px) {
+  .pagination {
+    margin-top: 30px;
+  }
+}
+
+.page-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid transparent;
+  padding: 4px 12px;
+  border-radius: 10px 0 10px 0;
+  cursor: pointer;
+  font-size: 18px;
+  min-width: 40px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.25s ease;
+}
+.page-btn:hover {
+  color: #dc56c5;
+}
+.page-btn.active {
+  color: #dc56c5;
+  border-color: #dc56c5;
+}
+
+.fade-item {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.6s ease forwards;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+* {
+  margin: 0;
+  padding: 0%;
+}
+
+body {
+  color: #000;
+}
+
+header {
+  position: relative;
+  background-image: url(../images/pic.png);
+  height: 365px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+.h1-and-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 25px;
+  text-align: center;
+}
+
+.title-text {
+  display: flex;
+  width: 212px;
+  font-family: "Montserrat", sans-serif;
+  color: #DC56C5;
+  font-size: 18px;
+  margin-top: 80px;
+}
+@media screen and (min-width: 720px) {
+  .title-text {
+    margin-top: 40px;
+    font-weight: 900;
+    font-size: 30px;
+    width: 355px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .title-text {
+    font-size: 50px;
+    width: 590px;
+  }
+}
+
+.header-logo {
+  position: absolute;
+  width: 90px;
+  height: 107px;
+}
+@media screen and (min-width: 720px) {
+  .header-logo {
+    width: 180px;
+    height: 151px;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .header-logo {
+    width: 238px;
+    height: 201px;
+  }
+}
+
+.search-form {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.search-form .div_label_header {
+  position: relative;
+  margin-bottom: 20px;
+}
+.search-form .div_label_header .label_header {
+  display: block;
+  width: 100%;
+}
+.search-form .div_label_header .search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 50px 0 24px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #ffffff;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+@media screen and (min-width: 720px) {
+  .search-form .div_label_header .search-input {
+    width: 270px;
+  }
+}
+.search-form .div_label_header .search-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+.search-form .div_label_header .search-input:focus {
+  background: rgba(255, 255, 255, 0.2);
+}
+.search-form .div_label_header .search_button_header {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+.search-form .div_label_header .search_button_header:hover {
+  opacity: 1;
+}
+.search-form .div_label_header .search_button_header img {
+  filter: brightness(0) invert(1);
+  width: 12px;
+  height: 12px;
+}
+.search-form .select_country {
+  width: 100%;
+}
+@media screen and (min-width: 720px) {
+  .search-form .select_country {
+    width: 270px;
+  }
+}
+.search-form .select_country .country_select {
+  width: 100%;
+  height: 40px;
+  padding: 0 50px 0 24px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.2);
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='white' stroke-opacity='0.6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 24px center;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+.search-form .select_country .country_select option {
+  padding: 4px 6px;
+  font-size: 12px;
+  background: #1a1a1a;
+  color: white;
+}
+@media screen and (min-width: 720px) {
+  .search-form .select_country .country_select {
+    width: 270px;
+  }
+}
+.search-form .select_country .country_select:hover, .search-form .select_country .country_select:focus {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+.search-form .select_country .country_select option {
+  background: #333;
+  color: #fff;
+  padding: 10px;
+}
+@media screen and (min-width: 720px) {
+  .search-form {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    justify-content: center;
+  }
+}
+
+footer {
+  background-color: #000;
+  background-image: url("../images/bg-noise.png");
+}
+
+.foot-container {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 30px;
+}
+
+.footer-text {
+  font-family: Montserrat;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 100%;
+  text-align: center;
+  color: rgb(147, 147, 147);
+  width: 258px;
+}
+@media screen and (min-width: 720px) {
+  .footer-text {
+    font-size: 16px;
+    width: 525px;
+  }
+}
+
+#modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(32, 13, 29, 0.6);
+  display: none;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding-top: 40px;
+  z-index: 999;
+}
+#modal.is-open {
+  display: flex;
+}
+
+.modal-card {
+  background: #FFF2FD;
+  width: 100%;
+  max-width: 930px;
+  border-top-left-radius: 300px;
+  border-bottom-right-radius: 300px;
+  position: relative;
+  padding: 54px 30px 100px;
+  font-family: "Montserrat", sans-serif;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+}
+@media screen and (min-width: 576px) {
+  .modal-card {
+    padding: 54px 40px 110px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .modal-card {
+    padding: 54px 40px 120px;
+  }
+}
+
+#close_btn {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #4C00FF;
+  cursor: pointer;
+}
+#close_btn:hover {
+  opacity: 0.7;
+}
+
+.modal-top {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 34px;
+}
+
+.modal-logo {
+  width: 109px;
+  height: 109px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+@media screen and (min-width: 768px) {
+  .modal-logo {
+    width: 130px;
+    height: 130px;
+  }
+}
+
+.modal-columns {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: 1fr;
+}
+@media screen and (min-width: 768px) {
+  .modal-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.modal-left .modal-main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+}
+
+.modal-right {
+  text-align: center;
+}
+@media screen and (min-width: 768px) {
+  .modal-right {
+    text-align: left;
+  }
+}
+
+.modal-section {
+  margin-bottom: 26px;
+}
+.modal-section h3 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  color: #DC56C5;
+  margin-bottom: 7px;
+  line-height: 1;
+}
+.modal-section p {
+  font-size: 18px;
+  color: #000;
+  line-height: 1.3;
+}
+
+.m-prices {
+  list-style: none;
+  padding-left: 0;
+}
+.m-prices li {
+  margin-bottom: 26px;
+}
+.m-prices li p {
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+.m-prices li button {
+  width: 100%;
+  padding: 14px 19px;
+  background: #4C00FF;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+}
+@media screen and (min-width: 768px) {
+  .m-prices li button {
+    width: auto;
+  }
+}
+.m-prices li button:hover {
+  transform: scale(1.05);
+  transition: 0.2s ease;
+}
+
+.modal-more {
+  display: block;
+  margin: 50px auto 0 auto;
+  background: transparent;
+  border: 1px solid #4C00FF;
+  color: #4C00FF;
+  padding: 14px 32px;
+  border-radius: 10px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.modal-more:hover {
+  background: rgba(76, 0, 255, 0.1);
+}
+
+/*# sourceMappingURL=main.css.map */
